@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/*  Lost & Found — Perpustakaan Pusat UGM                                     */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  /* Surfaces & text */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Neutrals */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Feedback */
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Data visualisation */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Typography */
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-stack);
+  --font-heading: var(--font-display);
+
+  /* Shape */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-mono-stack: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --background: #fffbee;
+  --foreground: #252525;
+
+  --card: #ffffff;
+  --card-foreground: #252525;
+  --popover: #ffffff;
+  --popover-foreground: #252525;
+
+  /* Primary is a soft pink surface, always paired with dark ink. */
+  --primary: #ff9cd2;
+  --primary-foreground: #252525;
+  /* Readable pink for text links and small labels. */
+  --primary-strong: #b4266b;
+
+  --secondary: #d9ecff;
+  --secondary-foreground: #1c3d5a;
+
+  --muted: #f5f1e6;
+  --muted-foreground: #737373;
+  --accent: #fff1f8;
+  --accent-foreground: #5c1738;
+
+  --border: #e5e5e5;
+  --input: #e0ded6;
+  --ring: #f27cbb;
+
+  --destructive: #b42318;
+  --success: #1f7a4d;
+  --success-foreground: #ffffff;
+  --warning: #9a5b00;
+  --warning-foreground: #ffffff;
+  --info: #205a8a;
+  --info-foreground: #ffffff;
+
+  --chart-1: #ff9cd2;
+  --chart-2: #7eb6e8;
+  --chart-3: #e0b34d;
+  --chart-4: #62a888;
+  --chart-5: #a8a29e;
+
+  --radius: 0.875rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #252525;
+  --sidebar-primary: #ff9cd2;
+  --sidebar-primary-foreground: #252525;
+  --sidebar-accent: #fff1f8;
+  --sidebar-accent-foreground: #5c1738;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #f27cbb;
+}
+
+/*
+ * Dark mode is intentionally limited for Phase 1. The product ships a single,
+ * carefully tuned light theme so that contrast and brand colour stay reliable.
+ * The token block below keeps shadcn-based components legible if `.dark` is
+ * ever enabled by a future phase.
+ */
+.dark {
+  --background: #1c1a17;
+  --foreground: #faf7ef;
+  --card: #26231f;
+  --card-foreground: #faf7ef;
+  --popover: #26231f;
+  --popover-foreground: #faf7ef;
+  --primary: #ff9cd2;
+  --primary-foreground: #252525;
+  --primary-strong: #ff9cd2;
+  --secondary: #23394d;
+  --secondary-foreground: #e8f3ff;
+  --muted: #2e2a25;
+  --muted-foreground: #b3aca1;
+  --accent: #3a2330;
+  --accent-foreground: #ffd6ea;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #f27cbb;
+  --destructive: #ff8a80;
+  --success: #6fd6a2;
+  --success-foreground: #0f2419;
+  --warning: #f0c46c;
+  --warning-foreground: #2b1c00;
+  --info: #8ec7f5;
+  --info-foreground: #0b2237;
+  --chart-1: #ff9cd2;
+  --chart-2: #8ec7f5;
+  --chart-3: #f0c46c;
+  --chart-4: #6fd6a2;
+  --chart-5: #b3aca1;
+  --sidebar: #26231f;
+  --sidebar-foreground: #faf7ef;
+  --sidebar-primary: #ff9cd2;
+  --sidebar-primary-foreground: #252525;
+  --sidebar-accent: #3a2330;
+  --sidebar-accent-foreground: #ffd6ea;
+  --sidebar-border: #ffffff1a;
+  --sidebar-ring: #f27cbb;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background-color: #ff9cd2;
+    color: #252525;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Component-level helpers                                                   */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Warm page canvas used behind the public marketing shell. */
+  .surface-cream {
+    background-color: var(--background);
+  }
+
+  /* Soft pink halo used sparingly behind hero content. */
+  .hero-glow {
+    background: radial-gradient(
+      circle at 70% 20%,
+      rgba(255, 156, 210, 0.35),
+      transparent 60%
+    );
+  }
+}
